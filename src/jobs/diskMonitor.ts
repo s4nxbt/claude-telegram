@@ -1,7 +1,5 @@
-import fs from 'fs';
 import { NotificationService } from '../services/notification';
 import { logger } from '../utils/logger';
-import { formatBytes } from '../utils/helpers';
 
 export class DiskMonitor {
   private notificationService: NotificationService;
@@ -18,8 +16,6 @@ export class DiskMonitor {
       const context: any = {};
 
       // Check disk space for root partition
-      const stats = fs.statSync('/');
-      
       // Note: fs.statSync doesn't provide disk space info
       // For production, you'd want to use a library like 'node-df' or execute 'df' command
       // This is a simplified implementation
@@ -27,7 +23,7 @@ export class DiskMonitor {
       // Alternative: use child_process to run 'df' command
       const { exec } = require('child_process');
       
-      exec('df -h /', (error: any, stdout: string, stderr: string) => {
+      exec('df -h /', (error: Error | null, stdout: string) => {
         if (error) {
           logger.error('Error checking disk space', { error: error instanceof Error ? error.message : String(error) });
           return;

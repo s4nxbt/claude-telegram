@@ -1,5 +1,4 @@
 import { NotificationService } from '../services/notification';
-import axios from 'axios';
 import nock from 'nock';
 
 // Mock the logger

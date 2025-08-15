@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
 import { NotificationService } from './services/notification';
-import { logger } from './utils/logger';
 import { validateEnvironment } from './utils/validation';
 
 async function main() {
